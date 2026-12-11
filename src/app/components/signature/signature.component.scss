@@ -1,0 +1,60 @@
+.signature {
+  position: relative;
+  min-height: 620px;
+  display: grid;
+  place-items: center;
+  color: var(--luma-white);
+  background:
+    linear-gradient(180deg, rgba(8, 40, 52, 0.42), rgba(8, 55, 68, 0.5)),
+    var(--signature-image) center / cover no-repeat;
+  text-align: center;
+  overflow: hidden;
+}
+
+.signature__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 48px 24px;
+}
+
+.signature .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.signature h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.signature__hotspot {
+  margin-top: 12px;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.signature__hotspot:hover {
+  background: var(--luma-white);
+  color: var(--luma-black);
+}
+
+.signature__hotspot svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 700px) {
+  .signature {
+    min-height: 480px;
+  }
+}

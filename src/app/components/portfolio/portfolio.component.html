@@ -1,0 +1,32 @@
+<section class="portfolio">
+  <div class="portfolio__intro">
+    <div class="container portfolio__intro-inner">
+      <div>
+        <p class="eyebrow">{{ portfolio.eyebrow }}</p>
+        <h2>{{ portfolio.title }}</h2>
+      </div>
+      <a class="btn-pill btn-pill--light" routerLink="/gallery">
+        View gallery
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="portfolio__grid">
+    @for (item of portfolio.cases; track item.title) {
+      <article class="case">
+        <img [src]="item.image" [alt]="item.title" />
+        <div class="case__meta">
+          <div class="case__tags">
+            @for (tag of item.tags; track tag) {
+              <span>{{ tag }}</span>
+            }
+          </div>
+          <h3>{{ item.title }}</h3>
+        </div>
+      </article>
+    }
+  </div>
+</section>

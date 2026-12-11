@@ -1,0 +1,24 @@
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials__head">
+      <p class="eyebrow">{{ data.eyebrow }}</p>
+      <h2>{{ data.title }}</h2>
+      <img class="testimonials__chair" [src]="data.image" alt="Fresh espresso at Maré" />
+    </div>
+
+    <div class="testimonials__grid">
+      @for (item of data.items; track item.name) {
+        <article class="quote">
+          <p>{{ item.quote }}</p>
+          <div class="quote__author">
+            <img [src]="item.avatar" [alt]="item.name" />
+            <div>
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.role }}</span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

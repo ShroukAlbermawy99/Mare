@@ -1,0 +1,42 @@
+<section class="categories">
+  <div class="container">
+    <p class="eyebrow categories__eyebrow">Made for beach days</p>
+
+    <div class="categories__layout">
+      <ul class="categories__list">
+        @for (category of categories; track category.title; let i = $index) {
+          <li>
+            <button
+              type="button"
+              [class.active]="active === i"
+              (mouseenter)="setActive(i)"
+              (focus)="setActive(i)"
+            >
+              <span class="categories__num">{{ category.number }}</span>
+              <span class="categories__name">{{ category.title }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="categories__preview">
+        @for (category of categories; track category.title; let i = $index) {
+          <img
+            [src]="category.image"
+            [alt]="category.title"
+            [class.active]="active === i"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="categories__cta">
+      <a class="btn-link" routerLink="/menu">
+        Browse full menu
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

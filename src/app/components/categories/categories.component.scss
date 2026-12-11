@@ -1,0 +1,115 @@
+.categories {
+  padding: 110px 0 90px;
+  background: var(--luma-bg-soft);
+}
+
+.categories__eyebrow {
+  text-align: center;
+  margin-bottom: 64px;
+  color: var(--luma-black);
+}
+
+.categories__layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.categories__list {
+  display: grid;
+  gap: 10px;
+}
+
+.categories__list button {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: rgba(10, 47, 61, 0.28);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.categories__list button.active,
+.categories__list button:hover {
+  color: var(--luma-black);
+  transform: translateX(8px);
+}
+
+.categories__num {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  min-width: 2ch;
+}
+
+.categories__preview {
+  position: relative;
+  min-height: 420px;
+}
+
+.categories__preview img {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 460px);
+  height: 380px;
+  object-fit: cover;
+  margin: auto;
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.96);
+  transition: opacity 0.35s ease, transform 0.45s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+}
+
+.categories__preview img.active {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1);
+}
+
+.categories__cta {
+  margin-top: 48px;
+}
+
+@media (max-width: 1100px) {
+  .categories__preview {
+    min-height: 340px;
+  }
+
+  .categories__preview img {
+    width: min(100%, 360px);
+    height: 300px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 900px) {
+  .categories__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .categories__preview {
+    min-height: 260px;
+    order: -1;
+  }
+
+  .categories__preview img {
+    width: min(100%, 280px);
+    height: 230px;
+  }
+}
+
+@media (max-width: 600px) {
+  .categories__preview {
+    min-height: 210px;
+  }
+
+  .categories__preview img {
+    width: min(100%, 210px);
+    height: 180px;
+  }
+}

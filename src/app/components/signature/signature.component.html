@@ -1,0 +1,14 @@
+<section
+  class="signature"
+  [style.--signature-image]="'url(' + signature.image + ')'"
+>
+  <div class="signature__content">
+    <p class="eyebrow">{{ signature.eyebrow }}</p>
+    <h2>{{ signature.title }}</h2>
+    <a class="signature__hotspot" routerLink="/menu" aria-label="Open the menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M7 17 17 7M9 7h8v8" />
+      </svg>
+    </a>
+  </div>
+</section>

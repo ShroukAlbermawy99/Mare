@@ -1,0 +1,32 @@
+<section class="services" #section>
+  <div class="services__intro container">
+    <p class="eyebrow">Along the shore</p>
+    <h2>Three ways to linger at Maré</h2>
+  </div>
+
+  <div class="services__stack">
+    @for (service of services; track service.title; let i = $index) {
+      <article class="service-card" #card [style.zIndex]="i + 1">
+        <div
+          class="service-card__media"
+          [style.backgroundImage]="'url(' + service.image + ')'"
+          role="img"
+          [attr.aria-label]="service.title"
+        ></div>
+        <div class="service-card__shade" aria-hidden="true"></div>
+
+        <div class="service-card__body">
+          <span class="service-card__num">0{{ i + 1 }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a class="btn-pill btn-pill--light" routerLink="/menu">
+            See the menu
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>

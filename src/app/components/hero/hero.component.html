@@ -1,0 +1,24 @@
+<section class="hero" [style.--hero-image]="'url(' + hero.background + ')'">
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <h1 class="hero__title">
+      <span class="hero__line hero__line--left">{{ hero.lineOne }}</span>
+      <span class="hero__line hero__line--right">{{ hero.lineTwo }}</span>
+    </h1>
+
+    <ul class="hero__services">
+      @for (item of hero.services; track item) {
+        <li>
+          <a routerLink="/menu">{{ item }}</a>
+        </li>
+      }
+    </ul>
+
+    <a class="hero__hotspot" routerLink="/menu" aria-label="Explore the menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M7 17 17 7M9 7h8v8" />
+      </svg>
+    </a>
+  </div>
+</section>

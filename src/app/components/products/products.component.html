@@ -1,0 +1,30 @@
+<section class="products">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Favorites from the counter</p>
+      <h2>Sip, bite &amp; linger<br />by the water</h2>
+    </div>
+
+    <div class="products__grid">
+      @for (product of products; track product.name) {
+        <article class="product">
+          <div class="product__media">
+            <img [src]="product.image" [alt]="product.name" />
+            <div class="product__actions">
+              <button type="button">Add to order</button>
+            </div>
+          </div>
+
+          <div class="product__rating" [attr.aria-label]="'Rated ' + product.rating + ' out of 5'">
+            @for (star of stars(product.rating); track $index) {
+              <span [class]="'star star--' + star" aria-hidden="true">★</span>
+            }
+          </div>
+
+          <h3>{{ product.name }}</h3>
+          <p class="product__price">{{ product.price }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

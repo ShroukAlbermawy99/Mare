@@ -1,0 +1,61 @@
+<footer
+  class="footer"
+  [style.--footer-image]="'url(' + footer.background + ')'"
+>
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo" routerLink="/" [attr.aria-label]="brand.name + ' home'">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2" />
+          <path
+            d="M8 22c3-6 8-10 10-10s7 4 10 10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <circle cx="18" cy="14" r="2.5" fill="currentColor" />
+        </svg>
+        <span>{{ brand.name }}</span>
+      </a>
+      <p>{{ footer.manifesto }}</p>
+      <p class="footer__hours">{{ footer.hours }}</p>
+    </div>
+
+    <div class="footer__contact">
+      <div>
+        <h4>Find Us Here:</h4>
+        <p class="footer__pre">{{ footer.address }}</p>
+      </div>
+      <div>
+        <h4>Call Us:</h4>
+        <a [href]="'tel:' + footer.phone">{{ footer.phone }}</a>
+      </div>
+      <div>
+        <h4>Mail Us:</h4>
+        <a [href]="'mailto:' + footer.email">{{ footer.email }}</a>
+      </div>
+    </div>
+
+    <div class="footer__social">
+      <nav class="footer__nav" aria-label="Footer">
+        @for (link of links; track link.path) {
+          <a [routerLink]="link.path">{{ link.label }}</a>
+        }
+      </nav>
+      @for (social of footer.socials; track social.label) {
+        <a [href]="social.href" target="_blank" rel="noopener noreferrer">{{ social.label }}</a>
+      }
+      <a class="btn-link footer__newsletter" routerLink="/contact">
+        Reserve a table
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>{{ footer.copyright }}</p>
+  </div>
+</footer>
