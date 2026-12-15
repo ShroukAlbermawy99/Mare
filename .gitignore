@@ -50,3 +50,10 @@ Mare-Beach-Cafe-Interview-Guide.docx
 /scripts/
 .env
 .env.*
+
+# Local deploy artifacts
+deploy-upload.json
+deploy-manifest.json
+mare-pages-upload.zip
+upload-payload.json
+

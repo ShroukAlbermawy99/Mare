@@ -1,8 +1,8 @@
-# Maré Beach Café
+﻿# Maré Beach Café
 
 Responsive Angular website for a fictional coastal beach café — espresso, brunch, gallery moments, and sunset-terrace motion.
 
-> Live demo (after deploy): see Cloudflare Pages URL on the repository or portfolio.
+> Live demo: https://mare-gdt.pages.dev/
 
 ## Tech stack
 
