@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { copyEmail, gmailComposeUrl, openMail, outlookComposeUrl, telHref } from '../../core/mail';
 import { FOOTER } from '../../data/content';
 
 @Component({
@@ -27,11 +28,22 @@ import { FOOTER } from '../../data/content';
             </div>
             <div>
               <dt>Phone</dt>
-              <dd><a [href]="'tel:' + footer.phone">{{ footer.phone }}</a></dd>
+              <dd><a [href]="phoneHref">{{ footer.phone }}</a></dd>
             </div>
             <div>
               <dt>Email</dt>
-              <dd><a [href]="'mailto:' + footer.email">{{ footer.email }}</a></dd>
+              <dd>
+                <a [href]="gmailHref" target="_blank" rel="noopener noreferrer" (click)="sendEmail($event)">
+                  {{ footer.email }}
+                </a>
+                <div class="contact__mail-actions">
+                  <a [href]="gmailHref" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+                  <a [href]="outlookHref" target="_blank" rel="noopener noreferrer">Outlook</a>
+                  <button type="button" (click)="copyAddress($event)">
+                    {{ copied() ? 'Copied' : 'Copy address' }}
+                  </button>
+                </div>
+              </dd>
             </div>
           </dl>
         </div>
@@ -54,10 +66,10 @@ import { FOOTER } from '../../data/content';
             <textarea name="message" rows="4" [(ngModel)]="message" required></textarea>
           </label>
           <button class="btn-pill" type="submit" [disabled]="form.invalid || sent">
-            {{ sent ? 'Request sent' : 'Request a table' }}
+            {{ sent ? 'Email app opened' : 'Send request by email' }}
           </button>
           @if (sent) {
-            <p class="contact__thanks">Thanks — we’ll confirm by email shortly.</p>
+            <p class="contact__thanks">Your mail app should open with the reservation details — send when ready.</p>
           }
         </form>
       </div>
@@ -170,6 +182,26 @@ import { FOOTER } from '../../data/content';
       font-size: 0.95rem;
     }
 
+    .contact__mail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 10px;
+    }
+
+    .contact__mail-actions a,
+    .contact__mail-actions button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--luma-accent-deep);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
     @media (max-width: 900px) {
       .contact__grid {
         grid-template-columns: 1fr;
@@ -180,13 +212,50 @@ import { FOOTER } from '../../data/content';
 })
 export class ContactPageComponent {
   readonly footer = FOOTER;
+  readonly phoneHref = telHref(FOOTER.phone);
+  readonly gmailHref = gmailComposeUrl({
+    email: FOOTER.email,
+    subject: 'Hello Maré Beach Café',
+    body: 'Hi Maré team,\n\n',
+  });
+  readonly outlookHref = outlookComposeUrl({
+    email: FOOTER.email,
+    subject: 'Hello Maré Beach Café',
+    body: 'Hi Maré team,\n\n',
+  });
+  readonly copied = signal(false);
   name = '';
   email = '';
   guests = 2;
   message = '';
   sent = false;
 
+  sendEmail(event: Event): void {
+    event.preventDefault();
+    window.location.assign(this.gmailHref);
+  }
+
+  async copyAddress(event: Event): Promise<void> {
+    event.preventDefault();
+    const ok = await copyEmail(this.footer.email);
+    if (ok) {
+      this.copied.set(true);
+      window.setTimeout(() => this.copied.set(false), 2200);
+    }
+  }
+
   submit(): void {
+    openMail({
+      email: this.footer.email,
+      subject: `Table request — ${this.name || 'Guest'} (${this.guests} guests)`,
+      body: [
+        `Name: ${this.name}`,
+        `Email: ${this.email}`,
+        `Guests: ${this.guests}`,
+        '',
+        this.message,
+      ].join('\n'),
+    });
     this.sent = true;
   }
 }

@@ -40,3 +40,13 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Private / local-only materials (not for public deploy)
+/private-docs/
+/docs/
+/AI/
+*.local.md
+Mare-Beach-Cafe-Interview-Guide.docx
+/scripts/
+.env
+.env.*

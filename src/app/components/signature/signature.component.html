@@ -5,10 +5,53 @@
   <div class="signature__content">
     <p class="eyebrow">{{ signature.eyebrow }}</p>
     <h2>{{ signature.title }}</h2>
-    <a class="signature__hotspot" routerLink="/menu" aria-label="Open the menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <path d="M7 17 17 7M9 7h8v8" />
+    <button
+      class="signature__hotspot"
+      type="button"
+      aria-label="Play beach café film"
+      (click)="openVideo()"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72L19 12 8 5.14Z" />
       </svg>
-    </a>
+    </button>
+    <p class="signature__hint">Romantic beach film · calm tide</p>
   </div>
 </section>
+
+@if (videoOpen()) {
+  <div class="video-modal" role="dialog" aria-modal="true" aria-label="Beach café film">
+    <button class="video-modal__backdrop" type="button" aria-label="Close film" (click)="closeVideo()"></button>
+    <div class="video-modal__panel">
+      <button class="video-modal__close" type="button" aria-label="Close" (click)="closeVideo()">×</button>
+
+      <div class="film" aria-live="polite">
+        @for (frame of signature.film; track frame.caption; let i = $index) {
+          <figure class="film__frame" [class.film__frame--active]="slide() === i">
+            <img [src]="frame.image" [alt]="frame.caption" />
+            <figcaption>{{ frame.caption }}</figcaption>
+          </figure>
+        }
+        <div class="film__veil" aria-hidden="true"></div>
+        <p class="film__brand">Maré · Taste the Tide</p>
+      </div>
+
+      <div class="film__controls">
+        <button type="button" (click)="prevSlide()" aria-label="Previous scene">‹</button>
+        <div class="film__dots" role="tablist" aria-label="Film scenes">
+          @for (frame of signature.film; track frame.caption; let i = $index) {
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="slide() === i"
+              [class.film__dot--active]="slide() === i"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'Scene ' + (i + 1)"
+            ></button>
+          }
+        </div>
+        <button type="button" (click)="nextSlide()" aria-label="Next scene">›</button>
+      </div>
+    </div>
+  </div>
+}

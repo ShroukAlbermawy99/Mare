@@ -35,6 +35,22 @@
           <path d="M4 7h16M4 12h12M4 17h8" />
         </svg>
       </a>
+      <button
+        class="icon-btn order-btn"
+        type="button"
+        aria-label="Open order tray"
+        (click)="orders.show(); closeMenu()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M6 6h15l-1.5 9h-12z" />
+          <path d="M6 6 5 3H2" />
+          <circle cx="9" cy="20" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="20" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+        @if (orders.count() > 0) {
+          <span class="order-btn__count">{{ orders.count() }}</span>
+        }
+      </button>
       <a class="btn-pill header__cta-hover header__cta" routerLink="/contact" (click)="closeMenu()">Reserve</a>
       <button
         class="burger"

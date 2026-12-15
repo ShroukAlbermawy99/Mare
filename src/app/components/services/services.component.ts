@@ -29,17 +29,41 @@ export class ServicesComponent {
   readonly services = SERVICES;
 
   private ctx?: gsap.Context;
+  private resizeTimer?: number;
 
   constructor() {
     afterNextRender(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
-      // Cards can lag one frame after route render
-      const start = () => this.initStack();
+      const start = () => this.setup();
       requestAnimationFrame(() => requestAnimationFrame(start));
 
-      this.destroyRef.onDestroy(() => this.teardown());
+      const onResize = () => {
+        window.clearTimeout(this.resizeTimer);
+        this.resizeTimer = window.setTimeout(() => this.setup(), 200);
+      };
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', onResize);
+
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('orientationchange', onResize);
+        window.clearTimeout(this.resizeTimer);
+        this.teardown();
+      });
     });
+  }
+
+  private setup(): void {
+    this.teardown();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    this.initStack();
+  }
+
+  private isCompact(): boolean {
+    return window.matchMedia('(max-width: 900px)').matches;
   }
 
   private initStack(): void {
@@ -50,43 +74,61 @@ export class ServicesComponent {
 
     if (!section || cards.length < 2) return;
 
-    this.teardown();
+    const compact = this.isCompact();
+    const pinOffset = compact ? 72 : 88;
+    // Higher scrub lag = smoother up/down through pins (less snap)
+    const scrub = compact ? 1.05 : 1.25;
+    const scaleTo = compact ? 0.95 : 0.92;
+    const radiusFrom = compact ? 16 : 0;
+    const radiusTo = compact ? 22 : 18;
+    const tail = section.querySelector('.services__tail') as HTMLElement | null;
 
     this.ctx = gsap.context(() => {
       cards.forEach((card, index) => {
         const isLast = index === cards.length - 1;
+        const next = cards[index + 1];
 
         ScrollTrigger.create({
           trigger: card,
-          start: 'top top+=88',
-          end: () => `+=${Math.round(window.innerHeight * (isLast ? 0.55 : 1.05))}`,
+          start: `top top+=${pinOffset}`,
+          // Sync non-last pins to the next card arriving — smoother than fixed distance
+          ...(isLast
+            ? {
+                end: () => `+=${Math.round(window.innerHeight * (compact ? 1.2 : 1.35))}`,
+                pinSpacing: true,
+              }
+            : {
+                endTrigger: next,
+                end: `top top+=${pinOffset}`,
+                pinSpacing: false,
+              }),
           pin: true,
-          pinSpacing: false,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          fastScrollEnd: true,
+          preventOverlaps: true,
         });
 
         if (isLast) return;
 
-        const next = cards[index + 1];
         const shade = card.querySelector('.service-card__shade');
 
-        // Previous card shrinks + darkens as the next one covers it
         gsap.fromTo(
           card,
-          { scale: 1, borderRadius: 0 },
+          { scale: 1, borderRadius: radiusFrom },
           {
-            scale: 0.9,
-            borderRadius: 18,
+            scale: scaleTo,
+            borderRadius: radiusTo,
             ease: 'none',
             scrollTrigger: {
               trigger: next,
               start: 'top bottom',
-              end: 'top top+=88',
-              scrub: 0.85,
+              end: `top top+=${pinOffset}`,
+              scrub,
               invalidateOnRefresh: true,
+              fastScrollEnd: true,
             },
-          }
+          },
         );
 
         if (shade) {
@@ -94,21 +136,30 @@ export class ServicesComponent {
             shade,
             { opacity: 0 },
             {
-              opacity: 1,
+              opacity: compact ? 0.8 : 1,
               ease: 'none',
               scrollTrigger: {
                 trigger: next,
                 start: 'top bottom',
-                end: 'top top+=88',
-                scrub: 0.85,
+                end: `top top+=${pinOffset}`,
+                scrub,
                 invalidateOnRefresh: true,
+                fastScrollEnd: true,
               },
-            }
+            },
           );
         }
       });
 
+      if (tail) {
+        gsap.set(tail, {
+          height: () => Math.round(window.innerHeight * (compact ? 0.32 : 0.4)),
+        });
+      }
+
+      // Refresh twice so pin spacers settle before the next section
       ScrollTrigger.refresh();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, section);
   }
 

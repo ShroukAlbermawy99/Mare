@@ -11,7 +11,7 @@
           <div class="product__media">
             <img [src]="product.image" [alt]="product.name" />
             <div class="product__actions">
-              <button type="button">Add to order</button>
+              <button type="button" (click)="addToOrder(product)">Add to order</button>
             </div>
           </div>
 
@@ -23,6 +23,9 @@
 
           <h3>{{ product.name }}</h3>
           <p class="product__price">{{ product.price }}</p>
+          <button class="product__add-mobile" type="button" (click)="addToOrder(product)">
+            Add to order
+          </button>
         </article>
       }
     </div>

@@ -69,12 +69,50 @@
 
 .footer__contact a,
 .footer__social a {
+  position: relative;
+  z-index: 1;
   color: rgba(255, 255, 255, 0.78);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  pointer-events: auto;
   transition: color 0.2s ease;
 }
 
 .footer__contact a:hover,
 .footer__social a:hover {
+  color: #fff;
+}
+
+.footer__mail-main {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.footer__mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 10px;
+}
+
+.footer__mail-actions a,
+.footer__mail-actions button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.footer__mail-actions a:hover,
+.footer__mail-actions button:hover {
   color: #fff;
 }
 

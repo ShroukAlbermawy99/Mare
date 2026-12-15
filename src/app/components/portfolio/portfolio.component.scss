@@ -1,19 +1,59 @@
 .portfolio__intro {
-  background: var(--luma-brown);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(8, 55, 68, 0.92), rgba(14, 74, 90, 0.88)),
+    var(--luma-brown);
   color: var(--luma-white);
-  padding: 72px 0;
+  padding: 80px 0 88px;
+}
+
+.portfolio__intro-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 158, 149, 0.35), transparent 70%);
+  top: -120px;
+  right: 8%;
+  animation: intro-glow 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.portfolio__intro-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 48%,
+    transparent 62%
+  );
+  transform: translateX(-120%);
+  animation: intro-shimmer 7.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .portfolio__intro-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 32px;
 }
 
+.portfolio__more {
+  display: flex;
+  justify-content: center;
+  padding: 40px 24px 72px;
+  background: var(--luma-brown);
+}
+
 .portfolio__intro .eyebrow {
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 16px;
+  animation: intro-rise 0.9s ease both;
 }
 
 .portfolio__intro h2 {
@@ -23,6 +63,50 @@
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.03em;
+  animation: intro-rise 1.05s ease 0.14s both;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-glow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-24px, 18px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes intro-shimmer {
+  0%,
+  25% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio__intro-glow,
+  .portfolio__intro-shimmer,
+  .portfolio__intro .eyebrow,
+  .portfolio__intro h2 {
+    animation: none;
+  }
 }
 
 .portfolio__grid {

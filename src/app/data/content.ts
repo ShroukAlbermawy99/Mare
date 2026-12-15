@@ -121,6 +121,29 @@ export const SIGNATURE = {
   eyebrow: 'Open daily from sunrise',
   title: 'Taste the Tide',
   image: u('photo-1473116763249-2faaef81ccda', 1600),
+  // Romantic calm beach film (Ken Burns motion on shoreline stills)
+  film: [
+    {
+      image: u('photo-1507525428034-b723cf961d3e', 1600),
+      caption: 'Golden shore · soft tide',
+    },
+    {
+      image: u('photo-1519046904884-53103b34b206', 1600),
+      caption: 'Terrace light · open sky',
+    },
+    {
+      image: u('photo-1473116763249-2faaef81ccda', 1600),
+      caption: 'Barefoot path · sea breeze',
+    },
+    {
+      image: u('photo-1502680390469-be75c86b636f', 1600),
+      caption: 'Morning surf · quiet cups',
+    },
+    {
+      image: u('photo-1533777857889-4be7c70b33f7', 1600),
+      caption: 'Evening glow · linger longer',
+    },
+  ],
 };
 
 export const PORTFOLIO = {
@@ -148,6 +171,43 @@ export const PORTFOLIO = {
       image: u('photo-1533777857889-4be7c70b33f7', 800),
     },
   ],
+  moreCases: [
+    {
+      title: 'Barefoot Boardwalk',
+      tags: ['Beach', 'Walk'],
+      image: u('photo-1507525428034-b723cf961d3e', 800),
+    },
+    {
+      title: 'Shade & Spritz',
+      tags: ['Terrace', 'Drinks'],
+      image: u('photo-1519046904884-53103b34b206', 800),
+    },
+    {
+      title: 'Kitchen Pass',
+      tags: ['Brunch', 'Plates'],
+      image: u('photo-1414235077428-338989a2e8c0', 800),
+    },
+    {
+      title: 'Tide Line Light',
+      tags: ['Ocean', 'Evening'],
+      image: u('photo-1473116763249-2faaef81ccda', 800),
+    },
+    {
+      title: 'Counter Ritual',
+      tags: ['Espresso', 'Bar'],
+      image: u('photo-1495474472287-4d71bcdd2085', 800),
+    },
+    {
+      title: 'Shared Tables',
+      tags: ['Guests', 'Cafe'],
+      image: u('photo-1554118811-1e0d58224f24', 800),
+    },
+  ],
+};
+
+export const CONTACT_MAIL = {
+  email: 'hello@marecafe.com',
+  subject: 'Hello from Maré Beach Café',
 };
 
 export const TESTIMONIALS = {

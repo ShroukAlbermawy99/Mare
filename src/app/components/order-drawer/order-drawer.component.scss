@@ -1,0 +1,146 @@
+.order {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.order__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(8, 40, 52, 0.55);
+  cursor: pointer;
+}
+
+.order__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 24px 32px;
+  background: var(--luma-bg);
+  box-shadow: -16px 0 48px rgba(8, 40, 52, 0.18);
+  overflow: auto;
+}
+
+.order__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.order__head h2 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--luma-black);
+}
+
+.order__close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--luma-line);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--luma-ink);
+}
+
+.order__empty {
+  color: var(--luma-muted);
+  margin: 8px 0 20px;
+}
+
+.order__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.order__item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--luma-line);
+}
+
+.order__item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  background: var(--luma-bg-soft);
+}
+
+.order__meta h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--luma-black);
+}
+
+.order__meta p {
+  margin: 4px 0 10px;
+  color: var(--luma-muted);
+  font-size: 0.95rem;
+}
+
+.order__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--luma-line);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+
+.order__qty button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--luma-ink);
+}
+
+.order__remove {
+  border: 0;
+  background: transparent;
+  color: var(--luma-soft);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.order__actions {
+  margin-top: auto;
+  display: grid;
+  gap: 12px;
+}
+
+.order__actions .btn-pill {
+  justify-content: center;
+  width: 100%;
+}
+
+.order__clear {
+  border: 0;
+  background: transparent;
+  color: var(--luma-muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}

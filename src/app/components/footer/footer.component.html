@@ -29,11 +29,26 @@
       </div>
       <div>
         <h4>Call Us:</h4>
-        <a [href]="'tel:' + footer.phone">{{ footer.phone }}</a>
+        <a [href]="phoneHref">{{ footer.phone }}</a>
       </div>
-      <div>
+      <div class="footer__mail">
         <h4>Mail Us:</h4>
-        <a [href]="'mailto:' + footer.email">{{ footer.email }}</a>
+        <a
+          class="footer__mail-main"
+          [href]="gmailHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="sendEmail($event)"
+        >
+          {{ footer.email }}
+        </a>
+        <div class="footer__mail-actions">
+          <a [href]="gmailHref" target="_blank" rel="noopener noreferrer">Gmail</a>
+          <a [href]="outlookHref" target="_blank" rel="noopener noreferrer">Outlook</a>
+          <button type="button" (click)="copyAddress($event)">
+            {{ copied() ? 'Copied' : 'Copy' }}
+          </button>
+        </div>
       </div>
     </div>
 

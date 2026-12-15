@@ -1,23 +1,19 @@
 <section class="portfolio">
   <div class="portfolio__intro">
+    <div class="portfolio__intro-glow" aria-hidden="true"></div>
+    <div class="portfolio__intro-shimmer" aria-hidden="true"></div>
     <div class="container portfolio__intro-inner">
       <div>
         <p class="eyebrow">{{ portfolio.eyebrow }}</p>
         <h2>{{ portfolio.title }}</h2>
       </div>
-      <a class="btn-pill btn-pill--light" routerLink="/gallery">
-        View gallery
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
     </div>
   </div>
 
   <div class="portfolio__grid">
-    @for (item of portfolio.cases; track item.title) {
+    @for (item of visibleCases(); track item.title) {
       <article class="case">
-        <img [src]="item.image" [alt]="item.title" />
+        <img [src]="item.image" [alt]="item.title" loading="lazy" />
         <div class="case__meta">
           <div class="case__tags">
             @for (tag of item.tags; track tag) {
@@ -28,5 +24,18 @@
         </div>
       </article>
     }
+  </div>
+
+  <div class="portfolio__more">
+    <button class="btn-pill btn-pill--light" type="button" (click)="toggleMore()">
+      {{ expanded() ? 'Show less' : 'View more' }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        @if (expanded()) {
+          <path d="M6 15l6-6 6 6" />
+        } @else {
+          <path d="M6 9l6 6 6-6" />
+        }
+      </svg>
+    </button>
   </div>
 </section>

@@ -21,7 +21,13 @@
   position: relative;
   width: min(1280px, calc(100% - 24px));
   margin: 0 auto;
-  padding-bottom: 32vh;
+  padding-bottom: 8vh;
+}
+
+.services__tail {
+  width: 100%;
+  height: 28vh;
+  pointer-events: none;
 }
 
 .service-card {
@@ -105,13 +111,45 @@
   margin-top: 10px;
 }
 
-@media (max-width: 700px) {
+/* Compact screens: keep pin-stack animation, but use shorter cards + room for last card */
+@media (max-width: 900px) {
+  .services__stack {
+    width: min(100% - 20px, 720px);
+    padding-bottom: 6vh;
+  }
+
+  .services__tail {
+    height: 24vh;
+  }
+
   .service-card {
-    min-height: min(74vh, 580px);
+    min-height: min(68dvh, 560px);
+    margin-bottom: 14px;
+    border-radius: 16px;
   }
 
   .service-card__body {
     max-width: none;
+    padding: 22px 18px 24px;
+  }
+
+  .service-card__body h3 {
+    font-size: clamp(1.9rem, 8vw, 2.6rem);
+  }
+
+  .service-card__body p {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+
+  .service-card__body .btn-pill {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  .service-card {
+    min-height: min(64dvh, 520px);
   }
 }
 
@@ -119,9 +157,12 @@
   .services__stack {
     display: grid;
     gap: 16px;
+    padding-bottom: 8px;
   }
 
   .service-card {
     will-change: auto;
+    min-height: 420px;
+    border-radius: 18px;
   }
 }

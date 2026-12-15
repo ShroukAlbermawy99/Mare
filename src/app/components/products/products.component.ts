@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { OrderService } from '../../core/order.service';
 import { PRODUCTS } from '../../data/content';
 
 @Component({
@@ -8,6 +9,7 @@ import { PRODUCTS } from '../../data/content';
   styleUrl: './products.component.scss',
 })
 export class ProductsComponent {
+  private readonly orders = inject(OrderService);
   readonly products = PRODUCTS;
 
   stars(rating: number): ('full' | 'half' | 'empty')[] {
@@ -17,5 +19,9 @@ export class ProductsComponent {
       if (rating >= value - 0.5) return 'half';
       return 'empty';
     });
+  }
+
+  addToOrder(product: (typeof PRODUCTS)[number]) {
+    this.orders.add(product);
   }
 }

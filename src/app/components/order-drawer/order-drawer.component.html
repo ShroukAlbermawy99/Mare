@@ -1,0 +1,45 @@
+@if (orders.open()) {
+  <div class="order" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <button class="order__backdrop" type="button" aria-label="Close order" (click)="orders.close()"></button>
+
+    <aside class="order__panel">
+      <header class="order__head">
+        <div>
+          <p class="eyebrow">Your order</p>
+          <h2 id="order-title">Add &amp; review</h2>
+        </div>
+        <button class="order__close" type="button" aria-label="Close" (click)="orders.close()">×</button>
+      </header>
+
+      @if (orders.items().length === 0) {
+        <p class="order__empty">Your tray is empty. Add a drink or plate from the menu.</p>
+        <a class="btn-pill" routerLink="/menu" (click)="orders.close()">Browse menu</a>
+      } @else {
+        <ul class="order__list">
+          @for (item of orders.items(); track item.name) {
+            <li class="order__item">
+              <img [src]="item.image" [alt]="item.name" />
+              <div class="order__meta">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.price }}</p>
+                <div class="order__qty">
+                  <button type="button" (click)="dec(item.name, item.qty)" aria-label="Decrease quantity">−</button>
+                  <span>{{ item.qty }}</span>
+                  <button type="button" (click)="inc(item.name, item.qty)" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+              <button class="order__remove" type="button" (click)="orders.remove(item.name)">Remove</button>
+            </li>
+          }
+        </ul>
+
+        <div class="order__actions">
+          <a class="btn-pill" routerLink="/contact" (click)="orders.close()">
+            Continue to reserve / pay in café
+          </a>
+          <button class="order__clear" type="button" (click)="orders.clear()">Clear tray</button>
+        </div>
+      }
+    </aside>
+  </div>
+}
